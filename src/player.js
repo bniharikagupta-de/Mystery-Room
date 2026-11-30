@@ -1,0 +1,29 @@
+import * as THREE from 'three';
+export class Player{
+  constructor(scene,world,cam){this.w=world;this.cam=cam;this.pos=new THREE.Vector3(0,0,9);this.vy=0;this.yaw=0;this.pitch=0;this.mode=0;this.keys={};this.t=0;this.walk=false;this.cine=null;
+    const g=this.mesh=new THREE.Group(),M=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+    const jacket=new THREE.Mesh(new THREE.CapsuleGeometry(.3,.8,6,12),M(0x101c3c,.4));jacket.position.y=1.1;
+    const head=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),M(0xb98560,.6));head.position.y=1.85;
+    const hair=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),M(0x050505,.3));hair.position.set(0,1.9,-.04);
+    const tail=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.5,4,8),M(0x050505,.3));tail.position.set(0,1.8,-.28);tail.rotation.x=-.5;
+    this.legs=[0,1].map(i=>{const l=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.6,4,8),M(0x15151c,.7));l.position.set(i?.15:-.15,.45,0);return l;});
+    g.add(jacket,head,hair,tail,...this.legs);scene.add(g);
+    addEventListener('keydown',e=>{this.keys[e.code]=1;if(e.code==='KeyV')this.mode=(this.mode+1)%3;});addEventListener('keyup',e=>this.keys[e.code]=0);
+    addEventListener('mousemove',e=>{if(document.pointerLockElement){this.yaw-=e.movementX*.0025;this.pitch=Math.max(-1.2,Math.min(1.2,this.pitch-e.movementY*.0025));}});}
+  collide(){const p=this.pos,r=.4;for(const b of this.w.colliders){if(b.max.y<=p.y+.35||b.min.y>p.y+1.8)continue;
+    const cx=Math.max(b.min.x,Math.min(p.x,b.max.x)),cz=Math.max(b.min.z,Math.min(p.z,b.max.z));let dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);
+    if(d<r){if(d<1e-4){dx=1;dz=0;d=1;}p.x=cx+dx/d*r;p.z=cz+dz/d*r;}}}
+  update(dt,frozen){const k=this.keys,s=Math.sin(this.yaw),c=Math.cos(this.yaw);let f=(k.KeyW?1:0)-(k.KeyS?1:0),rt=(k.KeyD?1:0)-(k.KeyA?1:0);
+    if(frozen){f=rt=0;}const sp=(k.ShiftLeft?6.5:3.4)*dt,l=Math.hypot(f,rt)||1;this.walk=!!(f||rt);
+    this.pos.x+=(-s*f+c*rt)/l*sp;this.pos.z+=(-c*f-s*rt)/l*sp;this.collide();
+    const gy=this.w.groundY(this.pos.x,this.pos.z);this.vy-=20*dt;this.pos.y+=this.vy*dt;
+    if(this.pos.y<=gy){this.pos.y=gy;this.vy=0;if(k.Space&&!frozen)this.vy=6;}
+    this.t+=dt*(k.ShiftLeft?12:8)*(this.walk?1:0);this.legs.forEach((l,i)=>l.rotation.x=Math.sin(this.t+i*Math.PI)*.7);
+    const m=this.mesh;m.position.copy(this.pos);m.rotation.y=this.yaw;m.visible=this.mode!==1;
+    const eye=this.pos.clone();eye.y+=1.65;
+    if(this.cine){const t=this.cine.t+=dt,a=this.cine.focus;this.cam.position.set(a.x+Math.sin(t*.4)*4,a.y+1.2,a.z+Math.cos(t*.4)*4);this.cam.lookAt(a);return;}
+    if(this.mode===1){this.cam.position.lerp(eye,.5);this.cam.rotation.set(this.pitch,this.yaw,0,'YXZ');}
+    else if(this.mode===0){const d=new THREE.Vector3(Math.sin(this.yaw)*3.2*Math.cos(this.pitch),Math.sin(this.pitch)*3+.9,Math.cos(this.yaw)*3.2*Math.cos(this.pitch));
+      this.cam.position.lerp(eye.clone().add(d),.2);this.cam.lookAt(eye.x,eye.y-.1,eye.z);}
+    else{this.cam.position.lerp(new THREE.Vector3(Math.max(-9,Math.min(9,eye.x+6)),Math.min(7,eye.y+3),Math.max(-13,Math.min(11,eye.z+9))),.03);this.cam.lookAt(eye);}}
+}
