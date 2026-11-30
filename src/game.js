@@ -1,0 +1,22 @@
+import * as THREE from 'three';
+import * as S from './audio.js';
+export class Game{
+  constructor(world,player){this.w=world;this.p=player;this.inv=[];this.journal=[];this.flags={};this.done=false;this.cur=null;this.ui={msg:document.getElementById('msg'),obj:document.getElementById('obj'),prompt:document.getElementById('prompt')};this.objective('Search the hall for clues.');
+    addEventListener('keydown',e=>{if(e.code==='KeyE')this.interact();});}
+  say(t){const m=this.ui.msg;m.textContent=t;m.style.display='block';clearTimeout(this.tm);this.tm=setTimeout(()=>m.style.display='none',6000);}
+  objective(t){this.ui.obj.textContent='◆ '+t;}
+  give(i){this.inv.push(i);S.pickup();}
+  near(){let b=null,bd=2.6;const c=this.p.pos.clone();c.y+=1;for(const i of this.w.interactables){const d=i.pos.distanceTo(c);if(d<bd){bd=d;b=i;}}return b;}
+  tick(){this.cur=this.near();this.ui.prompt.textContent=this.cur&&!this.done?`[E] ${this.cur.label}`:'';}
+  clue(id,txt,digit,obj){if(!this.flags[id]){this.flags[id]=1;this.give(`Clue: digit ${digit} (${id})`);this.journal.push(txt);this.p.cine={t:0,focus:this.cur.pos.clone()};setTimeout(()=>this.p.cine=null,2800);this.objective(obj);}this.say(txt);}
+  interact(){const n=this.cur;if(!n||this.done)return;const f=this.flags;
+    if(n.id==='letter')this.clue('letter','Letter: "Lord Aldric hid his fortune. The first number is where the guests are welcomed — SEVEN lamps burn by the door."',7,'Find the other two digits: bookshelf and portrait.');
+    else if(n.id==='book')this.clue('book','Ledger in the bookshelf: "Three generations. Three heirs. THREE is the family number."',3,'One digit left: the portrait.');
+    else if(n.id==='portrait')this.clue('portrait','Behind the portrait plate: "Nine candles for the nine years he was gone." — NINE.',9,'Open the wall safe on the east wall.');
+    else if(n.id==='statue')this.say('Engraved on the mantel: "Order of discovery: letter, book, portrait."');
+    else if(n.id==='safe'){if(f.key)return this.say('The safe is empty.');if(!(f.letter&&f.book&&f.portrait)){S.fail();return this.say('A 3-digit combination lock. You have not found all the clues yet.');}
+      const c=prompt('Enter 3-digit code (order: letter, book, portrait):');if(c==='739'){f.key=1;this.give('Study Key');this.journal.push('Opened the safe (739). Found the Study Key.');this.objective('Unlock the study door at the top of the stairs.');this.say('The safe opens. You take the Study Key.');S.door();}else{S.fail();this.say('Wrong code.');}}
+    else if(n.id==='door'){if(!f.key){S.fail();return this.say('Locked. You need a key.');}this.w.door.visible=false;this.w.colliders.splice(this.w.colliders.indexOf(this.w.door.userData.box),1);S.door();
+      this.done=true;this.objective('Chapter 1 complete!');this.say('The study opens… a map to the Abandoned Estate lies on the desk. CHAPTER 1 COMPLETE — Chapters 2–4 are not built yet.');S.win();this.journal.push('Chapter 1 complete. Map points to the Abandoned Estate.');}}
+  panel(k){const a=k==='inv'?this.inv:this.journal;return a.length?a.map(i=>'• '+i).join('<br><br>'):'Nothing yet.';}
+}
