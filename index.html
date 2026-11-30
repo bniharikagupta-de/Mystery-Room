@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Mystery Room – The Hidden Clue</title>
+<link rel="stylesheet" href="/src/style.css"></head><body>
+<canvas id="c"></canvas>
+<div id="menu" class="overlay"><div class="logo">MR ◆</div><h1>MYSTERY ROOM</h1><h2>THE HIDDEN CLUE</h2>
+<p class="tag">Every room holds a secret. Every clue brings you closer to the truth.</p>
+<button id="start" class="main">▶ START INVESTIGATION</button>
+<div class="row"><button data-p="controls">CONTROLS</button><button data-p="about">ABOUT</button><button data-p="chapters">CHAPTERS</button></div>
+<div id="panel" class="panel" hidden></div></div>
+<div id="hud" hidden><div id="prompt"></div><div id="msg"></div><div id="obj"></div><div id="cam"></div></div>
+<div id="pause" class="overlay" hidden><h2>PAUSED</h2><button id="resume">RESUME</button><button data-p2="inv">INVENTORY</button><button data-p2="jour">JOURNAL</button><label>Volume <input id="vol" type="range" min="0" max="1" step=".1" value=".5"></label><div id="panel2" class="panel"></div></div>
+<script type="module" src="/src/main.js"></script></body></html>
