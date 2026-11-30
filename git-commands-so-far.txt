@@ -1,0 +1,77 @@
+    1  mkdir EXP1
+    2  cd EXP1
+    3  git init
+    4  touch my_file.txt
+    5  git add my_file.txt
+    6  git commit -m "Add a new file"
+    7  git config --global user.name "Niharika Gupta"
+    8  git config --global user.email "bniharikagupta@gmail.com"
+    9  git config --global --list
+   10  git commit -m "Add a new file"
+   11  git status
+   12  git log
+   13  git checkout master
+   14  git checkout -b feature-branch
+   15  git branch
+   16  touch feature.txt
+   17  git add.
+   18  git add .
+   19  git commit -m "Add a new file"
+   20  git checkout master
+   21  git merge feature-branch
+   22  git branch
+   23  git status
+   24  git log --oneline --all --graph
+   25  git status
+   26  echo "Temporary changes" >>my_file.txt
+   27  git status
+   28  git status
+   29  git stash save "My temporary changes"
+   30  git status
+   31  git checkout feature-branch
+   32  git stash apply
+   33  git status
+   34  git stash list
+   35  git restore my_file.txt
+   36  git stash list
+   37  cd desktop
+   38  cd Desktop
+   39  cd desktop
+   40  cd Desktop
+   41  pwd
+   42  Is
+   43  ls
+   44  cd OneDrive
+   45  ls
+   46  cd Desktop
+   47  pwd
+   48  git clone <repository_url>
+   49  git clone https://github.com/octocat/Hello-World.git
+   50  ls
+   51  cd Hello-World
+   52  git status
+   53  pwd
+   54  cd ..
+   55  mkdir EXP4
+   56  cd EXP4
+   57  pwd
+   58  git init
+   59  echo "#Experiment 4" >README.md
+   60  ls
+   61  git remote add origin https://github.com/bniharikagupta-de/exp4-Remote-Repository.git
+   62  git remote -v
+   63  git add .
+   64  git commit -m "Initial Commit"
+   65  git branch -M main
+   66  git push -u origin main
+   67  git init
+   68  git remote add origin https://github.com/bniharikagupta-de/Mystery-Room.git
+   69  git remote -v
+   70  git branch -M main
+   71  git pull origin main
+   72  git status
+   73  git add .
+   74  git status
+   75  git commit -m "Add initial project structure"
+   76  git push -u origin main
+   77  history >git-commands-so-far.txt
