@@ -14,3 +14,7 @@ button:hover{background:#1b3a8a;color:#fff}.main{font-size:22px;padding:16px 34p
 .hot{position:absolute;background:transparent;border:2px solid transparent;margin:0;padding:0;border-radius:10px}
 .hot:hover{border-color:#ffd77a;box-shadow:0 0 22px #ffcc66aa;background:#ffd77a14}
 .modal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:60%;background:#050a1cee;border:1px solid #d4af37;padding:24px 30px;font-size:clamp(14px,1.6vw,22px);line-height:1.6;text-align:center;cursor:pointer;z-index:3}.modal[hidden]{display:none}
+
+#task{position:absolute;top:14px;left:16px;max-width:340px;background:#050a1ccc;border-left:3px solid #d4af37;padding:10px 14px;text-align:left}
+#task .th{font-size:11px;letter-spacing:.3em;color:#8aa4ff;margin-bottom:4px}#task #obj{position:static;color:#f1e6c4;font-size:16px;line-height:1.4}
+#task.pulse{animation:tp 1.4s}@keyframes tp{0%,60%{box-shadow:0 0 18px #d4af37}100%{box-shadow:none}}
