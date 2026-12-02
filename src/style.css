@@ -34,3 +34,4 @@ button:hover{background:#1b3a8a;color:#fff}.main{font-size:22px;padding:16px 34p
 .shake{animation:shk .35s}@keyframes shk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 #toast{position:fixed;bottom:10vh;left:50%;transform:translateX(-50%);background:#050a1cee;border:1px solid #d4af37;padding:10px 20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}#toast.on{opacity:1}.lb-foot{margin-top:3vh;position:relative}
 @media(max-width:900px){#cards{grid-template-columns:repeat(2,1fr)}}
+#msg{top:auto;bottom:27%;max-width:min(680px,80vw);text-align:center;line-height:1.5}
