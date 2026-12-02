@@ -35,3 +35,7 @@ button:hover{background:#1b3a8a;color:#fff}.main{font-size:22px;padding:16px 34p
 #toast{position:fixed;bottom:10vh;left:50%;transform:translateX(-50%);background:#050a1cee;border:1px solid #d4af37;padding:10px 20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}#toast.on{opacity:1}.lb-foot{margin-top:3vh;position:relative}
 @media(max-width:900px){#cards{grid-template-columns:repeat(2,1fr)}}
 #msg{top:auto;bottom:27%;max-width:min(680px,80vw);text-align:center;line-height:1.5}
+
+#story{position:fixed;inset:0;z-index:4;pointer-events:none}#story[hidden]{display:none}.bar{position:absolute;left:0;right:0;height:11vh;background:#000}.bar.top{top:0}.bar.bot{bottom:0}
+.sbox{position:absolute;left:50%;bottom:14vh;transform:translateX(-50%);width:min(820px,86vw);background:#050a1cdd;border:1px solid #d4af37;padding:16px 22px}
+#spk{color:#8aa4ff;letter-spacing:.3em;font-size:12px;margin-bottom:6px}#stxt{font-size:clamp(16px,1.7vw,22px);line-height:1.5;min-height:3em}.shint{margin-top:8px;text-align:right;font-size:12px;opacity:.65;letter-spacing:.15em}

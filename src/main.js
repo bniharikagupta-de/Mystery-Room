@@ -14,8 +14,23 @@ $('panel').onclick=function(){this.hidden=true;};
 let playing=false,paused=false;
 const lock=()=>{try{$('c').requestPointerLock();}catch(e){}};
 $('c').addEventListener('click',()=>{if(playing&&!paused&&!game.modal&&!document.pointerLockElement)lock();});
+let intro=null;
+const STORY=[
+ {w:'NARRATOR',t:'Aldric Hall — once the grandest house in the valley. Nine years ago, its master, Lord Aldric Hale, vanished on the night of his own birthday ball.',pos:[-2,2.2,11.6],look:[0,2.4,0]},
+ {w:'NARRATOR',t:'No body. No note. Only an empty house and a fortune that was never found. The police closed the case, and the doors were sealed.',pos:[1.8,1.9,5.5],look:[0,1.5,9]},
+ {w:'INSPECTOR NAIRA VARMA',t:'Yesterday, an unsigned letter reached my desk. One line only: “The truth is still inside the house.”',pos:[.55,1.85,7.7],look:[0,1.8,9]},
+ {w:'INSPECTOR NAIRA VARMA',t:'Lord Aldric paid for my training when no one else believed in me. If he left something behind, he deserves to be found — and I owe him that.',pos:[-.9,1.9,7.4],look:[0,1.7,9]},
+ {w:'INSPECTOR NAIRA VARMA',t:'Every room holds a secret. I only need to find the first clue.',pos:[.7,2.2,10.8],look:[0,3,-6]}];
+function typeText(t){clearInterval(intro.tm);const el=$('stxt');el.textContent='';let k=0;intro.full=t;intro.typing=true;intro.tm=setInterval(()=>{el.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(intro.tm);intro.typing=false;}},22);}
+function showPage(){const p=STORY[intro.i];$('spk').textContent=p.w;typeText(p.t);intro.pos=new THREE.Vector3(...p.pos);intro.target=new THREE.Vector3(...p.look);}
+function endIntro(){clearInterval(intro.tm);intro=null;$('story').hidden=true;$('hud').hidden=false;playing=true;paused=false;lock();game.objective('Search the hall. Find the first clue.');game.say('WASD move · Mouse look · E interact · V camera · J journal · Esc pause');}
+function nextPage(){if(intro.typing){clearInterval(intro.tm);$('stxt').textContent=intro.full;intro.typing=false;return;}if(++intro.i>=STORY.length)return endIntro();showPage();}
+function playIntro(){playing=false;$('hud').hidden=true;$('story').hidden=false;player.mesh.position.copy(player.pos);player.mesh.rotation.y=player.yaw;player.mesh.visible=true;
+  const f=STORY[0];intro={i:0,look:new THREE.Vector3(...f.look)};cam.position.set(...f.pos);showPage();}
+function introTick(){cam.position.lerp(intro.pos,.03);intro.look.lerp(intro.target,.05);cam.lookAt(intro.look);}
+addEventListener('keydown',e=>{if(!intro)return;if(e.code==='Enter')nextPage();else if(e.code==='Escape')endIntro();});
 let started=false,ch1Done=false;
-function startGame(){$('menu').hidden=true;$('lobby').hidden=true;$('hud').hidden=false;playing=true;paused=false;lock();S.beep(300,.3);if(!started){started=true;game.say('WASD move · Mouse look · E interact · V camera · J journal · Esc pause');}}
+function startGame(){$('menu').hidden=true;$('lobby').hidden=true;S.beep(300,.3);if(!started){started=true;playIntro();return;}$('hud').hidden=false;playing=true;paused=false;lock();}
 $('start').onclick=startGame;
 const CH=['The Golden Mansion','The Abandoned Estate','The Forgotten Facility','The Final Secret'];
 const LOCK='<svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#d4af37" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.4" fill="#d4af37"/></svg>';
@@ -39,5 +54,5 @@ addEventListener('keydown',e=>{if(!playing)return;if(e.code==='Escape')pause(!pa
 const names=['Third-person','First-person','Cinematic'];const clock=new THREE.Clock();let st=0;
 (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);
   if(playing&&!paused&&!game.modal){player.update(dt,!!player.cine);game.tick();st+=dt;if(player.walk&&st>(player.keys.ShiftLeft?.28:.45)){st=0;S.step();}$('cam').textContent='[V] '+names[player.mode];}
-  else if(!playing){cam.position.set(Math.sin(clock.elapsedTime*.1)*6,3,10);cam.lookAt(0,3,-8);}
+  else if(intro){introTick();}else if(!playing){cam.position.set(Math.sin(clock.elapsedTime*.1)*6,3,10);cam.lookAt(0,3,-8);}
   world.update(clock.elapsedTime);comp.render();})();
