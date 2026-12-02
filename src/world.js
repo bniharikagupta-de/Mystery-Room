@@ -33,7 +33,7 @@ export function buildWorld(scene){
   cyl(.16,.1,.4,0,1.14,4,cream);for(let i=0;i<16;i++)ball(.09+Math.random()*.05,(Math.random()-.5)*.4,1.45+Math.random()*.25,4+(Math.random()-.5)*.4,Math.random()<.2?M({color:0x2f6b3a}):cream);
   // fireplace, mirror, candles
   box(2.4,2.4,.8,-8.8,1.2,-2,hid);box(.8,2.4,2.4,-8.8,1.2,-2,stone,false);box(.1,1.1,1.2,-8.38,.65,-2,dark,false,false);box(1,.12,2.8,-8.7,2.45,-2,wood(1,1),false,false);
-  box(.08,2.5,1.9,-9.93,4.6,-2,gold,false,false);box(.06,2.2,1.6,-9.88,4.6,-2,M({color:0xaab4c4,roughness:.04,metalness:1}),false,false);
+  box(.08,2.5,1.9,-9.93,4.6,-2,gold,false,false);box(.06,2.2,1.6,-9.88,4.6,-2,M({color:0xaab4c4,emissive:0x34445c,roughness:.1,metalness:.5}),false,false);
   for(const dz of[-.8,0,.8]){cyl(.04,.06,.35,-8.7,2.68,-2+dz,gold,10);cyl(.025,.025,.2,-8.7,2.95,-2+dz,cream,8);ball(.04,-8.7,3.1,-2+dz,flame);}
   const fire=new THREE.PointLight(0xff7a2a,16,9,1.8);fire.position.set(-8.2,.8,-2);scene.add(fire);flick.push([fire,16,1.3]);ball(.18,-8.5,.4,-2,new THREE.MeshBasicMaterial({color:0xff6a1a}));
   // sofas, bookcases, safe
@@ -67,7 +67,7 @@ export function buildWorld(scene){
     g.strokeStyle='rgba(212,175,55,.55)';g.lineWidth=3;g.beginPath();g.arc(W/2,205,28,0,3.14);g.stroke();});
     const f=box(w+.25,h+.25,.08,x,y,z,gold,false,false),p=box(w,h,.1,x,y,z,M({map:c,roughness:.6}),false,false);f.rotation.y=p.rotation.y=ry;};
   photo('/portraits/empress.jpg',4.2,4.9,-14.2,2,2.8,0);photo('/portraits/couple.jpg',-4.2,4.9,-14.2,2.8,2.4,0);
-  pp(-6,4.9,11.92,1.5,1.9,Math.PI,25,false);pp(6,4.9,11.92,1.5,1.9,Math.PI,200,true);paint(0,4.9,11.92,3,1.8,Math.PI,15);pp(-9.92,4.6,1,1.5,1.9,Math.PI/2,300,false);pp(9.92,4.6,1.5,1.5,1.9,-Math.PI/2,40,true);paint(-9.9,4.6,6,2,2.6,Math.PI/2,30);paint(-9.9,4.6,-8,2,2.6,Math.PI/2,200);paint(9.9,4.6,7,2,2.6,Math.PI/2,10);paint(9.9,4.6,-8,2,2.6,Math.PI/2,260);
+  photo('/portraits/palace_aerial.jpg',-9.88,4.6,6,2.3,2.8,Math.PI/2);photo('/portraits/palace.jpg',-9.88,4.6,-8,2.8,2.2,Math.PI/2);photo('/portraits/eagle.jpg',9.88,4.6,0,2.3,2.8,-Math.PI/2);
   for(const x of[-8,8]){box(1.7,3.4,.05,x,5.6,-14.27,glow,false,false);box(1.9,.12,.1,x,5.6,-14.25,gold,false,false);box(.1,3.6,.1,x,5.6,-14.25,gold,false,false);}
   const door=box(2.2,3.2,.2,0,4.6,-14.5,wood(1,1));door.geometry.translate(1.1,0,0);door.position.x=-1.1;const hnd=new THREE.Mesh(new THREE.SphereGeometry(.1),gold);hnd.position.set(1.9,0,.15);door.add(hnd);
   // ---- the study (floor at y=3, behind the door)
@@ -80,7 +80,7 @@ export function buildWorld(scene){
   box(1.4,.02,.9,0,3.96,-20.95,M({map:mp,roughness:.9}),false,false);
   cyl(.14,.2,.08,-1.2,3.98,-21.1,gold);cyl(.03,.03,.3,-1.2,4.17,-21.1,gold,8);cyl(.1,.2,.18,-1.2,4.38,-21.1,M({color:0x1f5a3a,emissive:0x0e2a1a,roughness:.5}));ball(.06,-1.2,4.27,-21.1,flame);
   box(.5,3.4,5,-4.7,4.7,-18.7,wood(1,1));box(.5,3.4,5,4.7,4.7,-18.7,wood(1,1));books(-4.7,-18.7,4.6,false,.3,3);books(4.7,-18.7,4.6,false,-.3,3);
-  paint(0,5.4,-22.62,2.2,1.5,0,15);
+  
   const sr=new THREE.PointLight(0xffc27a,55,16,1.6);sr.position.set(0,6.2,-18.7);scene.add(sr);flick.push([sr,55,.6]);const dl=new THREE.PointLight(0xffd9a0,10,6,1.8);dl.position.set(-1.2,4.5,-21);scene.add(dl);
   // lights
   scene.add(new THREE.AmbientLight(0x56608a,.8));
