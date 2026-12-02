@@ -13,7 +13,7 @@ export class Player{
   collide(){const p=this.pos,r=.4;for(const b of this.w.colliders){if(b.max.y<=p.y+.35||b.min.y>p.y+1.8)continue;
     const cx=Math.max(b.min.x,Math.min(p.x,b.max.x)),cz=Math.max(b.min.z,Math.min(p.z,b.max.z));let dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);
     if(d<r){if(d<1e-4){dx=1;dz=0;d=1;}p.x=cx+dx/d*r;p.z=cz+dz/d*r;}}}
-  clampCam(){const q=this.cam.position;q.x=Math.max(-9.5,Math.min(9.5,q.x));q.z=Math.max(-13.7,Math.min(11.5,q.z));q.y=Math.max(.4,Math.min(7.4,q.y));}
+  clampCam(){const q=this.cam.position,s=this.pos.z<-14.9,X=s?4.6:9.5,c=(v,a,b)=>Math.max(a,Math.min(b,v));q.x=c(q.x,-X,X);q.z=c(q.z,s?-22.3:-13.7,s?-14.9:11.5);q.y=c(q.y,.4,s?6.9:7.4);}
   update(dt,frozen){const k=this.keys,s=Math.sin(this.yaw),c=Math.cos(this.yaw);let f=(k.KeyW?1:0)-(k.KeyS?1:0),rt=(k.KeyD?1:0)-(k.KeyA?1:0);
     if(frozen){f=rt=0;}const sp=(k.ShiftLeft?6.5:3.4)*dt,l=Math.hypot(f,rt)||1;this.walk=!!(f||rt);
     this.pos.x+=(-s*f+c*rt)/l*sp;this.pos.z+=(-c*f-s*rt)/l*sp;this.collide();

@@ -16,7 +16,7 @@ export function buildWorld(scene){
   scene.background=new THREE.Color(0x07090f);scene.fog=new THREE.Fog(0x07090f,20,46);
   // shell
   box(20,.2,28,0,-.1,-1,marble(7,10),false);box(6,.02,14,0,.01,4,rug,false,false);
-  box(20,8,.4,0,4,-14.5,pap(7,3));box(20,8,.4,0,4,12.2,pap(7,3));box(.4,8,28,-10.2,4,-1,pap(10,3));box(.4,8,28,10.2,4,-1,pap(10,3));
+  box(8.9,8,.4,-5.55,4,-14.5,pap(3,3));box(8.9,8,.4,5.55,4,-14.5,pap(3,3));box(2.2,1.8,.4,0,7.1,-14.5,pap(1,1));box(20,8,.4,0,4,12.2,pap(7,3));box(.4,8,28,-10.2,4,-1,pap(10,3));box(.4,8,28,10.2,4,-1,pap(10,3));
   box(20,.3,28,0,8.1,-1,M({color:0xd8c9a8,roughness:.9}),false,false);
   for(const x of[-7.5,-2.5,2.5,7.5])box(.3,.25,28,x,7.82,-1,wood(1,6),false,false);for(const z of[-11,-6,-1,4,9])box(20,.25,.3,0,7.82,z,wood(6,1),false,false);
   for(const s of[-1,1]){box(.1,2.6,28,s*9.95,1.3,-1,wood(10,1),false,false);box(.14,.12,28,s*9.93,2.65,-1,gold,false,false);}
@@ -39,7 +39,7 @@ export function buildWorld(scene){
   // sofas, bookcases, safe
   for(const zz of[5,1]){box(1.2,.8,2.4,-8.6,.4,zz,hid);box(1.1,.45,2.3,-8.6,.35,zz,velvet,false);box(.35,.95,2.3,-9.3,.85,zz,velvet,false);for(const d of[-1.15,1.15])box(1,.65,.25,-8.6,.55,zz+d,velvet,false);}
   box(.9,2.6,3,9.4,1.3,-3,wood(1,1));box(2.8,3,.6,-5,1.5,11.7,wood(1,1));
-  const books=(cx,cz,len,alongX,off)=>{for(let row=0;row<5;row++){let t=-len/2;while(t<len/2-.1){const bw=.05+Math.random()*.07,col=new THREE.Color().setHSL(Math.random(),.45,.2+Math.random()*.15);const mm=M({color:col,roughness:.8}),y=.45+row*.5,p=t+bw/2;
+  const books=(cx,cz,len,alongX,off,y0=0)=>{for(let row=0;row<5;row++){let t=-len/2;while(t<len/2-.1){const bw=.05+Math.random()*.07,col=new THREE.Color().setHSL(Math.random(),.45,.2+Math.random()*.15);const mm=M({color:col,roughness:.8}),y=.45+row*.5+y0,p=t+bw/2;
     if(alongX)box(bw,.34,.28,cx+p,y,cz+off,mm,false,false);else box(.28,.34,bw,cx+off,y,cz+p,mm,false,false);t+=bw+.01;}}};
   books(-5,11.7,2.5,true,-.15);books(9.4,-3,2.8,false,-.5);
   const sm=M({color:0x2a313b,roughness:.4,metalness:.6});
@@ -58,7 +58,19 @@ export function buildWorld(scene){
     const f=box(w+.25,h+.25,.08,x,y,z,gold,false,false),p=box(w,h,.1,x,y,z,M({map:c,roughness:.6}),false,false);f.rotation.y=p.rotation.y=ry;};
   paint(4.2,4.9,-14.2,2,2.6,0,20);paint(-4.2,4.9,-14.2,2,2.6,0,210);paint(-9.9,4.6,6,2,2.6,Math.PI/2,30);paint(-9.9,4.6,-8,2,2.6,Math.PI/2,200);paint(9.9,4.6,7,2,2.6,Math.PI/2,10);paint(9.9,4.6,-8,2,2.6,Math.PI/2,260);
   for(const x of[-8,8]){box(1.7,3.4,.05,x,5.6,-14.27,glow,false,false);box(1.9,.12,.1,x,5.6,-14.25,gold,false,false);box(.1,3.6,.1,x,5.6,-14.25,gold,false,false);}
-  const door=box(2.2,3.2,.3,0,4.6,-14.2,wood(1,1));door.add(new THREE.Mesh(new THREE.SphereGeometry(.1),gold));
+  const door=box(2.2,3.2,.2,0,4.6,-14.5,wood(1,1));door.geometry.translate(1.1,0,0);door.position.x=-1.1;const hnd=new THREE.Mesh(new THREE.SphereGeometry(.1),gold);hnd.position.set(1.9,0,.15);door.add(hnd);
+  // ---- the study (floor at y=3, behind the door)
+  const sw=wood(3,1);
+  box(10,.2,8,0,2.9,-18.7,wood(5,4),false);box(2.2,.2,.4,0,2.9,-14.5,wood(1,1),false);
+  box(.4,4.2,8.4,-5.2,5.1,-18.7,sw);box(.4,4.2,8.4,5.2,5.1,-18.7,sw);box(10.8,4.2,.4,0,5.1,-22.9,sw);box(10.8,.3,8.4,0,7.35,-18.7,M({color:0xd8c9a8,roughness:.9}),false,false);
+  box(5,.02,4,0,3.01,-18.2,rug,false,false);
+  box(3,.9,1.2,0,3.45,-21,hid);box(3,.1,1.3,0,3.9,-21,wood(1,1),false);for(const s of[-1,1])box(.5,.8,1.1,s*1.3,3.45,-21,wood(1,1),false);
+  const mp=tex(256,160,(g,w,h)=>{g.fillStyle='#d8c08a';g.fillRect(0,0,w,h);g.strokeStyle='#6b4a22';g.lineWidth=2;g.beginPath();g.moveTo(20,120);g.bezierCurveTo(70,30,120,140,170,60);g.bezierCurveTo(200,20,220,90,240,50);g.stroke();g.strokeRect(6,6,w-12,h-12);g.strokeStyle='#8a1a1a';g.lineWidth=5;g.beginPath();g.moveTo(160,50);g.lineTo(184,74);g.moveTo(184,50);g.lineTo(160,74);g.stroke();});
+  box(1.4,.02,.9,0,3.96,-20.95,M({map:mp,roughness:.9}),false,false);
+  cyl(.14,.2,.08,-1.2,3.98,-21.1,gold);cyl(.03,.03,.3,-1.2,4.17,-21.1,gold,8);cyl(.1,.2,.18,-1.2,4.38,-21.1,M({color:0x1f5a3a,emissive:0x0e2a1a,roughness:.5}));ball(.06,-1.2,4.27,-21.1,flame);
+  box(.5,3.4,5,-4.7,4.7,-18.7,wood(1,1));box(.5,3.4,5,4.7,4.7,-18.7,wood(1,1));books(-4.7,-18.7,4.6,false,.3,3);books(4.7,-18.7,4.6,false,-.3,3);
+  paint(0,5.4,-22.62,2.2,1.5,0,15);
+  const sr=new THREE.PointLight(0xffc27a,55,16,1.6);sr.position.set(0,6.2,-18.7);scene.add(sr);flick.push([sr,55,.6]);const dl=new THREE.PointLight(0xffd9a0,10,6,1.8);dl.position.set(-1.2,4.5,-21);scene.add(dl);
   // lights
   scene.add(new THREE.AmbientLight(0x56608a,.8));
   const ch=new THREE.PointLight(0xffd9a0,130,34,1.5);ch.position.set(0,6.4,0);ch.castShadow=true;ch.shadow.mapSize.set(1024,1024);ch.shadow.bias=-.002;ch.shadow.normalBias=.05;scene.add(ch);flick.push([ch,130,.5]);
@@ -69,8 +81,8 @@ export function buildWorld(scene){
   const win=new THREE.PointLight(0x5a7cff,28,22);win.position.set(0,6,-12);scene.add(win);
   const I=(id,x,y,z,label)=>interactables.push({id,pos:new THREE.Vector3(x,y,z),label});
   I('letter',0,1,4,'Read letter on table');I('book',8.9,1.5,-3,'Inspect bookshelf');I('portrait',4.2,4,-13.4,'Examine portrait');
-  I('safe',9.6,1.6,3,'Open wall safe');I('door',0,3.6,-13,'Study door');I('statue',-8.8,1.6,-2,'Examine fireplace mantel');
+  I('safe',9.6,1.6,3,'Open wall safe');I('door',0,3.6,-13,'Study door');I('statue',-8.8,1.6,-2,'Examine fireplace mantel');I('map',0,3.9,-20.1,'Examine the map on the desk');
   const groundY=(x,z)=>{if(z<-11.6)return 3;if(z<-5&&Math.abs(x)<3)return Math.min(3,.3*(Math.floor((-5-z)/.6)+1));return 0;};
-  const update=t=>{flick.forEach(([l,b,a],i)=>{l.intensity=b*(1+.05*a*(Math.sin(t*9+i*2)+Math.sin(t*23+i)*.5));});safe.angle+=(safe.target-safe.angle)*.06;sd.rotation.y=safe.angle;};
+  const update=t=>{flick.forEach(([l,b,a],i)=>{l.intensity=b*(1+.05*a*(Math.sin(t*9+i*2)+Math.sin(t*23+i)*.5));});safe.angle+=(safe.target-safe.angle)*.06;sd.rotation.y=safe.angle;door.rotation.y+=((door.userData.target||0)-door.rotation.y)*.06;};
   return{colliders,interactables,groundY,door,update,safe};
 }
