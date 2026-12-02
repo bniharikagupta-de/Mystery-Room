@@ -13,6 +13,7 @@ export class Player{
   collide(){const p=this.pos,r=.4;for(const b of this.w.colliders){if(b.max.y<=p.y+.35||b.min.y>p.y+1.8)continue;
     const cx=Math.max(b.min.x,Math.min(p.x,b.max.x)),cz=Math.max(b.min.z,Math.min(p.z,b.max.z));let dx=p.x-cx,dz=p.z-cz,d=Math.hypot(dx,dz);
     if(d<r){if(d<1e-4){dx=1;dz=0;d=1;}p.x=cx+dx/d*r;p.z=cz+dz/d*r;}}}
+  clampCam(){const q=this.cam.position;q.x=Math.max(-9.5,Math.min(9.5,q.x));q.z=Math.max(-13.7,Math.min(11.5,q.z));q.y=Math.max(.4,Math.min(7.4,q.y));}
   update(dt,frozen){const k=this.keys,s=Math.sin(this.yaw),c=Math.cos(this.yaw);let f=(k.KeyW?1:0)-(k.KeyS?1:0),rt=(k.KeyD?1:0)-(k.KeyA?1:0);
     if(frozen){f=rt=0;}const sp=(k.ShiftLeft?6.5:3.4)*dt,l=Math.hypot(f,rt)||1;this.walk=!!(f||rt);
     this.pos.x+=(-s*f+c*rt)/l*sp;this.pos.z+=(-c*f-s*rt)/l*sp;this.collide();
@@ -21,9 +22,9 @@ export class Player{
     this.t+=dt*(k.ShiftLeft?12:8)*(this.walk?1:0);this.legs.forEach((l,i)=>l.rotation.x=Math.sin(this.t+i*Math.PI)*.7);
     const m=this.mesh;m.position.copy(this.pos);m.rotation.y=this.yaw;m.visible=this.mode!==1;
     const eye=this.pos.clone();eye.y+=1.65;
-    if(this.cine){const t=this.cine.t+=dt,a=this.cine.focus;this.cam.position.set(a.x+Math.sin(t*.4)*4,a.y+1.2,a.z+Math.cos(t*.4)*4);this.cam.lookAt(a);return;}
+    if(this.cine){const t=this.cine.t+=dt,a=this.cine.focus;const b=Math.atan2(-a.x,-a.z)+Math.sin(t*.7)*.6;this.cam.position.set(a.x+Math.sin(b)*3.4,a.y+.9,a.z+Math.cos(b)*3.4);this.clampCam();this.cam.lookAt(a);return;}
     if(this.mode===1){this.cam.position.lerp(eye,.5);this.cam.rotation.set(this.pitch,this.yaw,0,'YXZ');}
     else if(this.mode===0){const d=new THREE.Vector3(Math.sin(this.yaw)*3.2*Math.cos(this.pitch),Math.sin(this.pitch)*3+.9,Math.cos(this.yaw)*3.2*Math.cos(this.pitch));
-      this.cam.position.lerp(eye.clone().add(d),.2);this.cam.lookAt(eye.x,eye.y-.1,eye.z);}
-    else{this.cam.position.lerp(new THREE.Vector3(Math.max(-9,Math.min(9,eye.x+6)),Math.min(7,eye.y+3),Math.max(-13,Math.min(11,eye.z+9))),.03);this.cam.lookAt(eye);}}
+      this.cam.position.lerp(eye.clone().add(d),.2);this.clampCam();this.cam.lookAt(eye.x,eye.y-.1,eye.z);}
+    else{this.cam.position.lerp(new THREE.Vector3(Math.max(-9,Math.min(9,eye.x+6)),Math.min(7,eye.y+3),Math.max(-13,Math.min(11,eye.z+9))),.03);this.clampCam();this.cam.lookAt(eye);}}
 }

@@ -1,11 +1,13 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Mystery Room – The Hidden Clue</title>
 <link rel="stylesheet" href="/src/style.css"></head><body>
 <canvas id="c"></canvas>
-<div id="menu" class="overlay"><div class="logo">MR ◆</div><h1>MYSTERY ROOM</h1><h2>THE HIDDEN CLUE</h2>
-<p class="tag">Every room holds a secret. Every clue brings you closer to the truth.</p>
-<button id="start" class="main">▶ START INVESTIGATION</button>
-<div class="row"><button data-p="controls">CONTROLS</button><button data-p="about">ABOUT</button><button data-p="chapters">CHAPTERS</button></div>
-<div id="panel" class="panel" hidden></div></div>
+<div id="menu"><div id="stage"><img src="/title.jpeg" alt="Mystery Room – The Hidden Clue" draggable="false">
+<button id="start" class="hot" style="left:10.5%;top:62%;width:33.9%;height:10.9%" aria-label="Start Investigation"></button>
+<button data-p="controls" class="hot" style="left:11.9%;top:77.4%;width:10.1%;height:10.6%" aria-label="Controls"></button>
+<button data-p="about" class="hot" style="left:23.1%;top:77.4%;width:8.5%;height:10.6%" aria-label="About"></button>
+<button id="exit" class="hot" style="left:32.7%;top:77.4%;width:8.3%;height:10.6%" aria-label="Exit"></button>
+<div id="panel" class="modal" hidden></div></div></div>
+<div id="bye" class="overlay" hidden style="align-items:center;text-align:center"><div class="logo">MR ◆</div><h2>THE INVESTIGATION CONTINUES…</h2><p class="tag">Every clue you found is waiting for your return.</p><button id="back" class="main">RETURN TO MAIN MENU</button></div>
 <div id="hud" hidden><div id="prompt"></div><div id="msg"></div><div id="obj"></div><div id="cam"></div></div>
-<div id="pause" class="overlay" hidden><h2>PAUSED</h2><button id="resume">RESUME</button><button data-p2="inv">INVENTORY</button><button data-p2="jour">JOURNAL</button><label>Volume <input id="vol" type="range" min="0" max="1" step=".1" value=".5"></label><div id="panel2" class="panel"></div></div>
+<div id="pause" class="overlay" hidden><h2>PAUSED</h2><button id="resume">RESUME</button><button id="quit">EXIT TO MAIN MENU</button><button data-p2="inv">INVENTORY</button><button data-p2="jour">JOURNAL</button><label>Volume <input id="vol" type="range" min="0" max="1" step=".1" value=".5"></label><div id="panel2" class="panel"></div></div>
 <script type="module" src="/src/main.js"></script></body></html>
