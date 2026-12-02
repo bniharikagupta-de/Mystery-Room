@@ -13,6 +13,7 @@ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=$('panel
 $('panel').onclick=function(){this.hidden=true;};
 let playing=false,paused=false;
 const lock=()=>{try{$('c').requestPointerLock();}catch(e){}};
+$('c').addEventListener('click',()=>{if(playing&&!paused&&!game.modal&&!document.pointerLockElement)lock();});
 $('start').onclick=()=>{$('menu').hidden=true;$('hud').hidden=false;playing=true;lock();S.beep(300,.3);};
 const pause=v=>{paused=v;$('pause').hidden=!v;if(v)document.exitPointerLock();else lock();};
 $('resume').onclick=()=>pause(false);
@@ -23,6 +24,6 @@ document.querySelectorAll('[data-p2]').forEach(b=>b.onclick=()=>{$('panel2').inn
 addEventListener('keydown',e=>{if(!playing)return;if(e.code==='Escape')pause(!paused);if(e.code==='KeyI'||e.code==='KeyJ'){pause(true);$('panel2').innerHTML=game.panel(e.code==='KeyI'?'inv':'jour');}});
 const names=['Third-person','First-person','Cinematic'];const clock=new THREE.Clock();let st=0;
 (function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);
-  if(playing&&!paused){player.update(dt,!!player.cine);game.tick();st+=dt;if(player.walk&&st>(player.keys.ShiftLeft?.28:.45)){st=0;S.step();}$('cam').textContent='[V] '+names[player.mode];}
+  if(playing&&!paused&&!game.modal){player.update(dt,!!player.cine);game.tick();st+=dt;if(player.walk&&st>(player.keys.ShiftLeft?.28:.45)){st=0;S.step();}$('cam').textContent='[V] '+names[player.mode];}
   else if(!playing){cam.position.set(Math.sin(clock.elapsedTime*.1)*6,3,10);cam.lookAt(0,3,-8);}
   world.update(clock.elapsedTime);comp.render();})();

@@ -68,7 +68,7 @@ export function buildWorld(scene){
   for(const[x,z]of[[-9.5,-6],[9.5,-6],[-9.5,8],[9.5,8]]){const s=Math.sign(x),l=new THREE.PointLight(0xffb060,24,14,1.8);l.position.set(x,3.4,z);scene.add(l);flick.push([l,24,1]);box(.15,.3,.15,s*9.85,3.2,z,gold,false,false);ball(.07,s*9.7,3.5,z,flame);}
   const win=new THREE.PointLight(0x5a7cff,28,22);win.position.set(0,6,-12);scene.add(win);
   const I=(id,x,y,z,label)=>interactables.push({id,pos:new THREE.Vector3(x,y,z),label});
-  I('letter',0,1,4,'Read letter on table');I('book',-5,1.5,11,'Inspect bookshelf');I('portrait',4.2,4,-13.4,'Examine portrait');
+  I('letter',0,1,4,'Read letter on table');I('book',8.9,1.5,-3,'Inspect bookshelf');I('portrait',4.2,4,-13.4,'Examine portrait');
   I('safe',9.6,1.6,3,'Open wall safe');I('door',0,3.6,-13,'Study door');I('statue',-8.8,1.6,-2,'Examine fireplace mantel');
   const groundY=(x,z)=>{if(z<-11.6)return 3;if(z<-5&&Math.abs(x)<3)return Math.min(3,.3*(Math.floor((-5-z)/.6)+1));return 0;};
   const update=t=>{flick.forEach(([l,b,a],i)=>{l.intensity=b*(1+.05*a*(Math.sin(t*9+i*2)+Math.sin(t*23+i)*.5));});safe.angle+=(safe.target-safe.angle)*.06;sd.rotation.y=safe.angle;};
