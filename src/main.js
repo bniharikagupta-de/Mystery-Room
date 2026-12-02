@@ -37,12 +37,15 @@ const LOCK='<svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
 function showLobby(){playing=false;paused=false;$('pause').hidden=true;$('hud').hidden=true;$('menu').hidden=true;try{document.exitPointerLock();}catch(e){}$('lobby').hidden=false;
   $('lbProg').textContent='Unlocked 1 / 4 · Completed '+(ch1Done?1:0)+' / 4';
-  $('cards').innerHTML=CH.map((name,i)=>i===0?`<div class="card open"><div class="photo p1"></div><div class="cn">CHAPTER 01</div><div class="ct">${name}</div><div class="st">${ch1Done?'✔ COMPLETED':started?'IN PROGRESS':'NEW CASE'}</div><button class="go">${ch1Done?'REPLAY':started?'RESUME':'START'}</button></div>`
+  $('cards').innerHTML=CH.map((name,i)=>i===0?`<div class="card open"><div class="photo p1"></div><div class="cn">CHAPTER 01</div><div class="ct">${name}</div><div class="st">${ch1Done?'✔ COMPLETED':started?'IN PROGRESS':'NEW CASE'}</div><button class="go">${ch1Done?'REPLAY':started?'RESUME':'START'}</button>${ch1Done?'<button class="go" id="cf">CASE FILE</button>':''}</div>`
    :`<div class="card locked" data-n="${i+1}"><div class="photo p${i+1}"><div class="lk">${LOCK}<span>LOCKED</span></div></div><div class="cn">CHAPTER 0${i+1}</div><div class="ct">${name}</div><div class="st">???</div></div>`).join('');
   document.querySelectorAll('.card.locked').forEach(el=>el.onclick=()=>{toast(ch1Done?'Chapter '+el.dataset.n+' is still sealed — coming soon.':'Locked. Finish Chapter 1 first.');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');});
-  document.querySelector('.card.open .go').onclick=()=>{if(ch1Done){location.hash='#chapter1';location.reload();}else startGame();};}
+  document.querySelector('.card.open .go').onclick=()=>{if(ch1Done){location.hash='#chapter1';location.reload();}else startGame();};if($('cf'))$('cf').onclick=showEpilogue;}
 $('lbBack').onclick=()=>{$('lobby').hidden=true;$('menu').hidden=false;};$('lobbyBtn').onclick=showLobby;$('pLobby').onclick=showLobby;
-game.onComplete=()=>{ch1Done=true;showLobby();};
+const EPI='<p>The letter, the safe and the sealed study all told the same story: Empress Navier never ran. On the night she signed the divorce decree, she discovered that the court records had been quietly altered and that her fortune was being drained in her own name. She hid the proof — and her way out — where only a patient investigator would find it.</p><p>Niharika’s report reached the Eastern court within the week. The case Emperor Sovieshu’s ministers had closed nine years ago was reopened, and the capital began to whisper a different rumour: the Empress was not dead. She had crossed the western border and begun a new life — and a new marriage — far beyond their reach.</p><p>The hand-drawn map pointed to an estate no official record admitted existed. Someone wanted it forgotten. Niharika packed her notebook that night. <b>Chapter 2 — The Abandoned Estate</b> remains sealed… for now.</p>';
+function showEpilogue(){$('epitxt').innerHTML=EPI;$('epi').hidden=false;}
+$('epiOk').onclick=()=>{$('epi').hidden=true;};
+game.onComplete=()=>{ch1Done=true;showLobby();showEpilogue();};
 if(location.hash==='#chapter1'){history.replaceState(null,'',location.pathname);startGame();}
 const pause=v=>{paused=v;$('pause').hidden=!v;if(v)document.exitPointerLock();else lock();};
 $('resume').onclick=()=>pause(false);
