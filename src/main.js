@@ -14,7 +14,21 @@ $('panel').onclick=function(){this.hidden=true;};
 let playing=false,paused=false;
 const lock=()=>{try{$('c').requestPointerLock();}catch(e){}};
 $('c').addEventListener('click',()=>{if(playing&&!paused&&!game.modal&&!document.pointerLockElement)lock();});
-$('start').onclick=()=>{$('menu').hidden=true;$('hud').hidden=false;playing=true;lock();S.beep(300,.3);};
+let started=false,ch1Done=false;
+function startGame(){$('menu').hidden=true;$('lobby').hidden=true;$('hud').hidden=false;playing=true;paused=false;lock();S.beep(300,.3);if(!started){started=true;game.say('WASD move · Mouse look · E interact · V camera · J journal · Esc pause');}}
+$('start').onclick=startGame;
+const CH=['The Golden Mansion','The Abandoned Estate','The Forgotten Facility','The Final Secret'];
+const LOCK='<svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#d4af37" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="16" r="1.4" fill="#d4af37"/></svg>';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600);}
+function showLobby(){playing=false;paused=false;$('pause').hidden=true;$('hud').hidden=true;$('menu').hidden=true;try{document.exitPointerLock();}catch(e){}$('lobby').hidden=false;
+  $('lbProg').textContent='Unlocked 1 / 4 · Completed '+(ch1Done?1:0)+' / 4';
+  $('cards').innerHTML=CH.map((name,i)=>i===0?`<div class="card open"><div class="photo p1"></div><div class="cn">CHAPTER 01</div><div class="ct">${name}</div><div class="st">${ch1Done?'✔ COMPLETED':started?'IN PROGRESS':'NEW CASE'}</div><button class="go">${ch1Done?'REPLAY':started?'RESUME':'START'}</button></div>`
+   :`<div class="card locked" data-n="${i+1}"><div class="photo p${i+1}"><div class="lk">${LOCK}<span>LOCKED</span></div></div><div class="cn">CHAPTER 0${i+1}</div><div class="ct">${name}</div><div class="st">???</div></div>`).join('');
+  document.querySelectorAll('.card.locked').forEach(el=>el.onclick=()=>{toast(ch1Done?'Chapter '+el.dataset.n+' is still sealed — coming soon.':'Locked. Finish Chapter 1 first.');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');});
+  document.querySelector('.card.open .go').onclick=()=>{if(ch1Done){location.hash='#chapter1';location.reload();}else startGame();};}
+$('lbBack').onclick=()=>{$('lobby').hidden=true;$('menu').hidden=false;};$('lobbyBtn').onclick=showLobby;$('pLobby').onclick=showLobby;
+game.onComplete=()=>{ch1Done=true;showLobby();};
+if(location.hash==='#chapter1'){history.replaceState(null,'',location.pathname);startGame();}
 const pause=v=>{paused=v;$('pause').hidden=!v;if(v)document.exitPointerLock();else lock();};
 $('resume').onclick=()=>pause(false);
 $('exit').onclick=()=>{$('menu').hidden=true;$('bye').hidden=false;try{window.close();}catch(e){}};

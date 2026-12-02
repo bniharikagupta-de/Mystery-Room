@@ -6,9 +6,11 @@
 <button data-p="controls" class="hot" style="left:11.9%;top:77.4%;width:10.1%;height:10.6%" aria-label="Controls"></button>
 <button data-p="about" class="hot" style="left:23.1%;top:77.4%;width:8.5%;height:10.6%" aria-label="About"></button>
 <button id="exit" class="hot" style="left:32.7%;top:77.4%;width:8.3%;height:10.6%" aria-label="Exit"></button>
+<button id="lobbyBtn" class="chbtn">◆ CHAPTERS / LOBBY</button>
 <div id="panel" class="modal" hidden></div></div></div>
 <div id="bye" class="overlay" hidden style="align-items:center;text-align:center"><div class="logo">MR ◆</div><h2>THE INVESTIGATION CONTINUES…</h2><p class="tag">Every clue you found is waiting for your return.</p><button id="back" class="main">RETURN TO MAIN MENU</button></div>
 <div id="keypad" class="overlay" hidden style="align-items:center;text-align:center;background:rgba(5,7,15,.82)"><h2>WALL SAFE</h2><p>Enter the 3-digit code</p><input id="kin" maxlength="3" inputmode="numeric" autocomplete="off" style="font-size:36px;width:150px;text-align:center;letter-spacing:10px;background:#0b1430;color:#d4af37;border:1px solid #d4af37;margin-bottom:12px"><div><button id="kok">OPEN</button><button id="kcancel">CANCEL</button></div></div>
+<div id="lobby" hidden><div class="lb-top"><span class="logo">MR ◆</span><span class="lb-prog" id="lbProg"></span></div><h1 class="lb-title">THE LOBBY</h1><p class="lb-sub">SELECT A CASE FILE</p><div id="cards"></div><div class="lb-foot"><button id="lbBack">◀ WELCOME SCREEN</button></div><div id="toast"></div></div>
 <div id="hud" hidden><div id="prompt"></div><div id="msg"></div><div id="task"><div class="th">CURRENT TASK</div><div id="obj"></div></div><div id="cam"></div></div>
-<div id="pause" class="overlay" hidden><h2>PAUSED</h2><button id="resume">RESUME</button><button id="quit">EXIT TO MAIN MENU</button><button data-p2="inv">INVENTORY</button><button data-p2="jour">JOURNAL</button><label>Volume <input id="vol" type="range" min="0" max="1" step=".1" value=".5"></label><div id="panel2" class="panel"></div></div>
+<div id="pause" class="overlay" hidden><h2>PAUSED</h2><button id="resume">RESUME</button><button id="pLobby">LOBBY / CHAPTERS</button><button id="quit">EXIT TO MAIN MENU</button><button data-p2="inv">INVENTORY</button><button data-p2="jour">JOURNAL</button><label>Volume <input id="vol" type="range" min="0" max="1" step=".1" value=".5"></label><div id="panel2" class="panel"></div></div>
 <script type="module" src="/src/main.js"></script></body></html>
