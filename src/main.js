@@ -8,7 +8,7 @@ const world=buildWorld(scene),player=new Player(scene,world,cam),game=new Game(w
 const comp=new EffectComposer(r);comp.addPass(new RenderPass(scene,cam));comp.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.45,.6,.85));comp.addPass(new OutputPass());
 const rs=()=>{r.setSize(innerWidth,innerHeight);comp.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();};addEventListener('resize',rs);rs();
 const info={controls:'WASD move · Shift sprint · Space jump · Mouse look · E interact · V camera (3rd / 1st / cinematic) · I inventory · J journal · Esc pause',
-about:'An original investigation game. Explore the Golden Mansion, gather clues, crack the safe, unlock the study.',chapters:'01 The Golden Mansion — playable<br>02 The Abandoned Estate — locked<br>03 The Forgotten Facility — locked<br>04 The Final Secret — locked'};
+about:'A mystery inspired by the world of an empress who walked away. Explore the Golden Mansion, gather clues, crack the safe, unlock the study.',chapters:'01 The Golden Mansion — playable<br>02 The Abandoned Estate — locked<br>03 The Forgotten Facility — locked<br>04 The Final Secret — locked'};
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=$('panel');p.hidden=false;p.innerHTML=info[b.dataset.p]+'<br><small style="opacity:.6">(click to close)</small>';});
 $('panel').onclick=function(){this.hidden=true;};
 let playing=false,paused=false;
@@ -16,11 +16,11 @@ const lock=()=>{try{$('c').requestPointerLock();}catch(e){}};
 $('c').addEventListener('click',()=>{if(playing&&!paused&&!game.modal&&!document.pointerLockElement)lock();});
 let intro=null;
 const STORY=[
- {w:'NARRATOR',t:'Aldric Hall — once the grandest house in the valley. Nine years ago, its master, Lord Aldric Hale, vanished on the night of his own birthday ball.',pos:[-2,2.2,11.6],look:[0,2.4,0]},
- {w:'NARRATOR',t:'No body. No note. Only an empty house and a fortune that was never found. The police closed the case, and the doors were sealed.',pos:[1.8,1.9,5.5],look:[0,1.5,9]},
- {w:'INSPECTOR NAIRA VARMA',t:'Yesterday, an unsigned letter reached my desk. One line only: “The truth is still inside the house.”',pos:[.55,1.85,7.7],look:[0,1.8,9]},
- {w:'INSPECTOR NAIRA VARMA',t:'Lord Aldric paid for my training when no one else believed in me. If he left something behind, he deserves to be found — and I owe him that.',pos:[-.9,1.9,7.4],look:[0,1.7,9]},
- {w:'INSPECTOR NAIRA VARMA',t:'Every room holds a secret. I only need to find the first clue.',pos:[.7,2.2,10.8],look:[0,3,-6]}];
+ {w:'NARRATOR',t:'The Golden Mansion — once the private residence of Empress Navier of the Eastern Empire. Nine years ago, on the night she signed away her marriage to Emperor Sovieshu, the Empress vanished.',pos:[-2,2.2,11.6],look:[0,2.4,0]},
+ {w:'NARRATOR',t:'No body. No farewell. Only an empty house and a fortune that was never found. The palace closed the case, and the doors were sealed.',pos:[1.8,1.9,5.5],look:[0,1.5,9]},
+ {w:'INSPECTOR NIHARIKA',t:'Yesterday, an unsigned letter reached my desk. One line only: “The truth is still inside the house.”',pos:[.55,1.85,7.7],look:[0,1.8,9]},
+ {w:'INSPECTOR NIHARIKA',t:'Empress Navier paid for my training when no one else believed in me. If she left something behind, she deserves to be found — and I owe her that.',pos:[-.9,1.9,7.4],look:[0,1.7,9]},
+ {w:'INSPECTOR NIHARIKA',t:'Every room holds a secret. I only need to find the first clue.',pos:[.7,2.2,10.8],look:[0,3,-6]}];
 function typeText(t){clearInterval(intro.tm);const el=$('stxt');el.textContent='';let k=0;intro.full=t;intro.typing=true;intro.tm=setInterval(()=>{el.textContent=t.slice(0,++k);if(k>=t.length){clearInterval(intro.tm);intro.typing=false;}},22);}
 function showPage(){const p=STORY[intro.i];$('spk').textContent=p.w;typeText(p.t);intro.pos=new THREE.Vector3(...p.pos);intro.target=new THREE.Vector3(...p.look);}
 function endIntro(){clearInterval(intro.tm);intro=null;$('story').hidden=true;$('hud').hidden=false;playing=true;paused=false;lock();game.objective('Search the hall. Find the first clue.');game.say('WASD move · Mouse look · E interact · V camera · J journal · Esc pause');}
