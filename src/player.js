@@ -4,10 +4,10 @@ export class Player{
     const g=this.mesh=new THREE.Group(),M=(c,r)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
     const jacket=new THREE.Mesh(new THREE.CapsuleGeometry(.3,.8,6,12),M(0x101c3c,.4));jacket.position.y=1.1;
     const head=new THREE.Mesh(new THREE.SphereGeometry(.2,16,12),M(0xb98560,.6));head.position.y=1.85;
-    const hair=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),M(0x050505,.3));hair.position.set(0,1.9,-.04);
-    const tail=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.5,4,8),M(0x050505,.3));tail.position.set(0,1.8,-.28);tail.rotation.x=-.5;
+    const hair=new THREE.Mesh(new THREE.SphereGeometry(.22,16,12),M(0x050505,.3));hair.position.set(0,1.9,.04);
+    const tail=new THREE.Mesh(new THREE.CapsuleGeometry(.07,.5,4,8),M(0x050505,.3));tail.position.set(0,1.75,.3);tail.rotation.x=-.5;
     this.legs=[0,1].map(i=>{const l=new THREE.Mesh(new THREE.CapsuleGeometry(.11,.6,4,8),M(0x15151c,.7));l.position.set(i?.15:-.15,.45,0);return l;});
-    g.add(jacket,head,hair,tail,...this.legs);scene.add(g);
+    const eL=new THREE.Mesh(new THREE.SphereGeometry(.03,8,8),M(0x050505,.2)),eR=eL.clone(),bd=new THREE.Mesh(new THREE.SphereGeometry(.018,8,8),M(0xaa1020,.4));eL.position.set(-.07,1.87,-.185);eR.position.set(.07,1.87,-.185);bd.position.set(0,1.93,-.19);g.add(jacket,head,hair,tail,eL,eR,bd,...this.legs);scene.add(g);
     addEventListener('keydown',e=>{this.keys[e.code]=1;if(e.code==='KeyV')this.mode=(this.mode+1)%3;});addEventListener('keyup',e=>this.keys[e.code]=0);
     addEventListener('mousemove',e=>{if(document.pointerLockElement){this.yaw-=e.movementX*.0025;this.pitch=Math.max(-1.2,Math.min(1.2,this.pitch-e.movementY*.0025));}});}
   collide(){const p=this.pos,r=.4;for(const b of this.w.colliders){if(b.max.y<=p.y+.35||b.min.y>p.y+1.8)continue;
