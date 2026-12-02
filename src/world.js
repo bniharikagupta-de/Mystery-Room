@@ -56,7 +56,18 @@ export function buildWorld(scene){
   // paintings, windows
   const paint=(x,y,z,w,h,ry,hue)=>{const c=tex(128,128,(g,W,H)=>{const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,`hsl(${hue},35%,18%)`);gr.addColorStop(1,`hsl(${hue+40},30%,8%)`);g.fillStyle=gr;g.fillRect(0,0,W,H);for(let i=0;i<14;i++){g.fillStyle=`hsla(${hue+Math.random()*60},40%,${20+Math.random()*25}%,.5)`;g.beginPath();g.arc(Math.random()*W,Math.random()*H,6+Math.random()*22,0,6.3);g.fill();}});
     const f=box(w+.25,h+.25,.08,x,y,z,gold,false,false),p=box(w,h,.1,x,y,z,M({map:c,roughness:.6}),false,false);f.rotation.y=p.rotation.y=ry;};
-  paint(4.2,4.9,-14.2,2,2.6,0,20);paint(-4.2,4.9,-14.2,2,2.6,0,210);paint(-9.9,4.6,6,2,2.6,Math.PI/2,30);paint(-9.9,4.6,-8,2,2.6,Math.PI/2,200);paint(9.9,4.6,7,2,2.6,Math.PI/2,10);paint(9.9,4.6,-8,2,2.6,Math.PI/2,260);
+  const loader=new THREE.TextureLoader();
+  const photo=(url,x,y,z,maxW,maxH,ry)=>{const grp=new THREE.Group();grp.position.set(x,y,z);grp.rotation.y=ry;scene.add(grp);
+    loader.load(url,t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const a=t.image.width/t.image.height;let w=maxH*a,h=maxH;if(w>maxW){w=maxW;h=maxW/a;}
+      grp.add(new THREE.Mesh(new THREE.BoxGeometry(w+.3,h+.3,.08),gold));grp.add(new THREE.Mesh(new THREE.BoxGeometry(w,h,.1),new THREE.MeshStandardMaterial({map:t,roughness:.5,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.3})));});};
+  const pp=(x,y,z,w,h,ry,hue,crown)=>{const c=tex(256,320,(g,W,H)=>{const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,`hsl(${hue},30%,16%)`);gr.addColorStop(1,'#0a0705');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.fillStyle=`hsl(${hue+180},45%,28%)`;g.beginPath();g.ellipse(W/2,H+10,95,115,0,0,6.3);g.fill();g.fillStyle='#c79a78';g.fillRect(W/2-14,170,28,40);g.beginPath();g.ellipse(W/2,125,40,52,0,0,6.3);g.fill();
+    g.fillStyle='#120c0a';g.beginPath();g.ellipse(W/2,100,46,46,0,Math.PI,0);g.fill();g.fillRect(W/2-46,100,10,60);g.fillRect(W/2+36,100,10,60);
+    if(crown){g.fillStyle='#d4af37';g.beginPath();g.moveTo(W/2-34,78);for(let i=0;i<5;i++){g.lineTo(W/2-34+i*17,58);g.lineTo(W/2-25+i*17,78);}g.fill();}
+    g.strokeStyle='rgba(212,175,55,.55)';g.lineWidth=3;g.beginPath();g.arc(W/2,205,28,0,3.14);g.stroke();});
+    const f=box(w+.25,h+.25,.08,x,y,z,gold,false,false),p=box(w,h,.1,x,y,z,M({map:c,roughness:.6}),false,false);f.rotation.y=p.rotation.y=ry;};
+  photo('/portraits/empress.jpg',4.2,4.9,-14.2,2,2.8,0);photo('/portraits/couple.jpg',-4.2,4.9,-14.2,2.8,2.4,0);
+  pp(-6,4.9,11.92,1.5,1.9,Math.PI,25,false);pp(6,4.9,11.92,1.5,1.9,Math.PI,200,true);paint(0,4.9,11.92,3,1.8,Math.PI,15);pp(-9.92,4.6,1,1.5,1.9,Math.PI/2,300,false);pp(9.92,4.6,1.5,1.5,1.9,-Math.PI/2,40,true);paint(-9.9,4.6,6,2,2.6,Math.PI/2,30);paint(-9.9,4.6,-8,2,2.6,Math.PI/2,200);paint(9.9,4.6,7,2,2.6,Math.PI/2,10);paint(9.9,4.6,-8,2,2.6,Math.PI/2,260);
   for(const x of[-8,8]){box(1.7,3.4,.05,x,5.6,-14.27,glow,false,false);box(1.9,.12,.1,x,5.6,-14.25,gold,false,false);box(.1,3.6,.1,x,5.6,-14.25,gold,false,false);}
   const door=box(2.2,3.2,.2,0,4.6,-14.5,wood(1,1));door.geometry.translate(1.1,0,0);door.position.x=-1.1;const hnd=new THREE.Mesh(new THREE.SphereGeometry(.1),gold);hnd.position.set(1.9,0,.15);door.add(hnd);
   // ---- the study (floor at y=3, behind the door)
@@ -80,7 +91,7 @@ export function buildWorld(scene){
   for(const[x,z]of[[-9.5,-6],[9.5,-6],[-9.5,8],[9.5,8]]){const s=Math.sign(x),l=new THREE.PointLight(0xffb060,24,14,1.8);l.position.set(x,3.4,z);scene.add(l);flick.push([l,24,1]);box(.15,.3,.15,s*9.85,3.2,z,gold,false,false);ball(.07,s*9.7,3.5,z,flame);}
   const win=new THREE.PointLight(0x5a7cff,28,22);win.position.set(0,6,-12);scene.add(win);
   const I=(id,x,y,z,label)=>interactables.push({id,pos:new THREE.Vector3(x,y,z),label});
-  I('letter',0,1,4,'Read letter on table');I('book',8.9,1.5,-3,'Inspect bookshelf');I('portrait',4.2,4,-13.4,'Examine portrait');
+  I('letter',0,1,4,'Read letter on table');I('book',8.9,1.5,-3,'Inspect bookshelf');I('portrait',4.2,4,-13.4,'Examine the Empress portrait');
   I('safe',9.6,1.6,3,'Open wall safe');I('door',0,3.6,-13,'Study door');I('statue',-8.8,1.6,-2,'Examine fireplace mantel');I('map',0,3.9,-20.1,'Examine the map on the desk');
   const groundY=(x,z)=>{if(z<-11.6)return 3;if(z<-5&&Math.abs(x)<3)return Math.min(3,.3*(Math.floor((-5-z)/.6)+1));return 0;};
   const update=t=>{flick.forEach(([l,b,a],i)=>{l.intensity=b*(1+.05*a*(Math.sin(t*9+i*2)+Math.sin(t*23+i)*.5));});safe.angle+=(safe.target-safe.angle)*.06;sd.rotation.y=safe.angle;door.rotation.y+=((door.userData.target||0)-door.rotation.y)*.06;};
